@@ -16,10 +16,46 @@
         "updated_at": null,
         "workspace": "~/.hsf/workspaces/computer-science/fundamentals/cs-fnd-001/asg-42776ac360424029871d8b689fb7b588"
       },
+      "challenge": {
+        "constraints": [
+          "Do not benchmark the code as a substitute for asymptotic analysis.",
+          "State assumptions about input size and operation cost."
+        ],
+        "deliverables": [
+          {
+            "description": "Complete analysis.md with complexity classification and justification for each snippet.",
+            "format": "markdown",
+            "id": "analysis",
+            "path": "analysis.md",
+            "required": true
+          },
+          {
+            "description": "Briefly describe one common mistake you avoided and why.",
+            "format": "markdown",
+            "id": "reflection",
+            "path": "reflection.md",
+            "required": true
+          }
+        ],
+        "difficulty": "L2",
+        "estimated_minutes": 35,
+        "id": "cs-fnd-001",
+        "objectives": [
+          "Identify the dominant operation in a simple algorithm.",
+          "Express time complexity using Big O notation and explain the growth rate.",
+          "Distinguish auxiliary space from input storage.",
+          "Justify the analysis rather than guessing a complexity label."
+        ],
+        "problem": "# Complexity Detective\n\nYou are reviewing three small algorithm fragments before they are merged into a production codebase. Your task is to explain how their resource usage grows as the input grows.\n\n## Fragment A\n\n```python\ndef contains_duplicate(values):\n    for i in range(len(values)):\n        for j in range(i + 1, len(values)):\n            if values[i] == values[j]:\n                return True\n    return False\n```\n\n## Fragment B\n\n```python\ndef find_max(values):\n    if not values:\n        return None\n    current_max = values[0]\n    for value in values[1:]:\n        if value > current_max:\n            current_max = value\n    return current_max\n```\n\n## Fragment C\n\n```python\ndef build_pairs(values):\n    pairs = []\n    for left in values:\n        for right in values:\n            pairs.append((left, right))\n    return pairs\n```\n\n## Your work\n\nCreate `analysis.md`. For each fragment, provide:\n\n1. The input-size variable you use.\n2. The dominant operation or operations.\n3. Best/worst-case time complexity where the early return makes it relevant.\n4. Auxiliary space complexity, distinguishing returned/output storage from auxiliary working storage.\n5. A short justification. Do not provide only a Big O label.\n\nThen create `reflection.md` describing one tempting but incorrect analysis and how you checked it.\n\n## Constraints\n\n- Do not run a benchmark and infer Big O from timing.\n- State any assumptions (for example, treating comparisons and list indexing as constant-time operations).\n- Be precise about whether output storage is included in the space analysis.\n\n## Completion\n\nThe challenge is complete when both files exist and each fragment has a defensible analysis. The rubric evaluates reasoning and precision, not a particular wording style.\n",
+        "summary": "Analyse the time and space complexity of a small set of algorithms and justify your reasoning.",
+        "title": "Complexity Detective",
+        "type": "analysis",
+        "version": "1.0.0"
+      },
       "challenge_title": "Complexity Detective",
       "submissions": []
     }
   ],
-  "exported_at": "2026-12-21T11:13:01.534699+00:00",
-  "schema_version": "1.0.0"
+  "exported_at": "2026-12-21T11:42:15.160728+00:00",
+  "schema_version": "1.1.0"
 }

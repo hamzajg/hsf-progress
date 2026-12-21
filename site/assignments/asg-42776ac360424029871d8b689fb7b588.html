@@ -6,19 +6,36 @@
 <title>Complexity Detective · HSF progress</title>
 <style>
 :root { color-scheme: light; }
+* { box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55;
-  max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #111827; background: #fff; }
+  max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #111827; background: #fff; }
 header { border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem; margin-bottom: 2rem; }
 h1 { margin: 0.25rem 0; }
 h2, h3 { border-bottom: 1px solid #eef0f3; padding-bottom: 0.25rem; }
+h2 { margin-top: 2.25rem; }
 a { color: #1d4ed8; }
 .meta { color: #4b5563; }
-.card { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem; margin: 1rem 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.stat { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.75rem; }
+.stat .value { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.stat .label { color: #6b7280; font-size: 0.8rem; }
+.card { border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+.badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge-good { background: #dcfce7; color: #166534; }
+.badge-info { background: #dbeafe; color: #1e40af; }
+.badge-warn { background: #fef3c7; color: #92400e; }
+.badge-muted { background: #f3f4f6; color: #4b5563; }
+.meta-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 1rem 0; }
+.meta-list dt { font-weight: 600; color: #374151; }
+.meta-list dd { margin: 0; }
+ul { padding-left: 1.25rem; }
 pre { background: #f6f7f9; color: #111827; padding: 0.75rem 1rem; border-radius: 0.5rem; overflow-x: auto; }
 code { background: #eef0f3; color: #111827; padding: 0.1rem 0.3rem; border-radius: 0.25rem; }
 pre code { background: none; padding: 0; }
-table { border-collapse: collapse; width: 100%; }
+table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
 th, td { border: 1px solid #e5e7eb; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+details { margin: 0.5rem 0; }
+summary { cursor: pointer; font-weight: 600; }
 footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 0.8rem; }
 </style>
 </head>
@@ -26,8 +43,90 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; col
 <header>
 <p class="meta"><a href="../index.html">Progress</a></p>
 <h1>Complexity Detective</h1>
-<p class="meta">Challenge cs-fnd-001 · v1.0.0 · created</p>
+<p class="meta">Challenge cs-fnd-001 · v1.0.0 · <span class="badge badge-muted">created</span></p>
 </header>
+<h2>Challenge</h2>
+<p>Analyse the time and space complexity of a small set of algorithms and justify your reasoning.</p>
+<dl class="meta-list">
+<dt>Challenge</dt><dd>cs-fnd-001 · v1.0.0</dd>
+<dt>Difficulty</dt><dd>L2</dd>
+<dt>Estimated time</dt><dd>35 min</dd>
+<dt>Type</dt><dd>analysis</dd>
+</dl>
+<h3>Objectives</h3>
+<ul>
+<li>Identify the dominant operation in a simple algorithm.</li>
+<li>Express time complexity using Big O notation and explain the growth rate.</li>
+<li>Distinguish auxiliary space from input storage.</li>
+<li>Justify the analysis rather than guessing a complexity label.</li>
+</ul>
+<h3>Constraints</h3>
+<ul>
+<li>Do not benchmark the code as a substitute for asymptotic analysis.</li>
+<li>State assumptions about input size and operation cost.</li>
+</ul>
+<h3>Deliverables</h3>
+<ul>
+<li>Complete analysis.md with complexity classification and justification for each snippet. (required) — <code>analysis.md</code></li>
+<li>Briefly describe one common mistake you avoided and why. (required) — <code>reflection.md</code></li>
+</ul>
+<h3>Problem statement</h3>
+<div class="problem"><h1>Complexity Detective</h1>
+<p>You are reviewing three small algorithm fragments before they are merged into a production codebase. Your task is to explain how their resource usage grows as the input grows.</p>
+<h2>Fragment A</h2>
+<pre><code class="language-python">def contains_duplicate(values):
+    for i in range(len(values)):
+        for j in range(i + 1, len(values)):
+            if values[i] == values[j]:
+                return True
+    return False
+</code></pre>
+<h2>Fragment B</h2>
+<pre><code class="language-python">def find_max(values):
+    if not values:
+        return None
+    current_max = values[0]
+    for value in values[1:]:
+        if value &gt; current_max:
+            current_max = value
+    return current_max
+</code></pre>
+<h2>Fragment C</h2>
+<pre><code class="language-python">def build_pairs(values):
+    pairs = []
+    for left in values:
+        for right in values:
+            pairs.append((left, right))
+    return pairs
+</code></pre>
+<h2>Your work</h2>
+<p>Create <code>analysis.md</code>. For each fragment, provide:</p>
+<ol>
+<li>The input-size variable you use.</li>
+<li>The dominant operation or operations.</li>
+<li>Best/worst-case time complexity where the early return makes it relevant.</li>
+<li>Auxiliary space complexity, distinguishing returned/output storage from auxiliary working storage.</li>
+<li>A short justification. Do not provide only a Big O label.</li>
+</ol>
+<p>Then create <code>reflection.md</code> describing one tempting but incorrect analysis and how you checked it.</p>
+<h2>Constraints</h2>
+<ul>
+<li>Do not run a benchmark and infer Big O from timing.</li>
+<li>State any assumptions (for example, treating comparisons and list indexing as constant-time operations).</li>
+<li>Be precise about whether output storage is included in the space analysis.</li>
+</ul>
+<h2>Completion</h2>
+<p>The challenge is complete when both files exist and each fragment has a defensible analysis. The rubric evaluates reasoning and precision, not a particular wording style.</p>
+</div>
+<h2>Work progress</h2>
+<dl class="meta-list">
+<dt>Assignment status</dt><dd><span class="badge badge-muted">created</span></dd>
+<dt>Practice mode</dt><dd>pure-craft</dd>
+<dt>Started</dt><dd>2026-12-19T16:56:42.419334+00:00</dd>
+<dt>Attempts</dt><dd>0</dd>
+<dt>Latest verdict</dt><dd><span class="meta">not determined</span></dd>
+<dt>Latest score</dt><dd>-</dd>
+</dl>
 <p>No submissions recorded yet.</p>
 
 <footer>Generated by Harness Skill Factory from local learner progress. This is a static presentation, not the source of truth.</footer>
